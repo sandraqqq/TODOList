@@ -1,0 +1,23 @@
+.hint { margin: 0 0 24px; color: var(--muted); font-size: .8125rem; line-height: 1.7; }
+.board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
+.column { min-width: 0; min-height: 220px; padding-top: 18px; border-top: 4px solid var(--lemon); background: transparent; transition: border-color .15s; }
+.doneColumn { border-top-color: var(--bloom); }
+.column.over { outline: 1px dashed var(--accent); outline-offset: 9px; }
+.columnHeader h3 { margin: 0 0 10px; font-size: .9375rem; font-weight: 600; }
+.list { list-style: none; margin: 0; padding: 0; }
+.task { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-width: 0; padding: 18px 0; border-bottom: 1px solid var(--border); background: transparent; }
+.task.dragging { opacity: .3; }
+.label { display: flex; align-items: flex-start; flex: 1 1 100%; min-width: 0; gap: 12px; cursor: pointer; line-height: 1.65; font-size: .9375rem; }
+.label input { width: 17px; height: 17px; margin: 4px 0 0; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+.label span { overflow-wrap: anywhere; }
+.completed .label span { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.handle, .deleteButton { background: transparent; border: 0; padding: 6px 0; font-size: .75rem; color: var(--muted); min-height: 32px; }
+.handle { cursor: grab; touch-action: none; margin-left: 29px; }
+.handle:active { cursor: grabbing; }
+.handle:hover { color: var(--text); text-decoration: underline; }
+.deleteButton { margin-left: auto; }
+.deleteButton:hover { color: var(--danger); text-decoration: underline; }
+.saving { color: var(--muted); font-size: .75rem; margin-left: auto; padding: 6px 0; }
+.empty { min-height: 100px; display: flex; align-items: center; padding: 16px 0; color: var(--muted); font-size: .875rem; line-height: 1.7; }
+.overlay { padding: 18px; border: 1px solid var(--bloom); background: var(--surface); color: var(--text); font-size: .9375rem; line-height: 1.6; cursor: grabbing; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .board { grid-template-columns: 1fr; gap: 30px; } .column { min-height: 160px; } .handle, .deleteButton { min-height: 40px; } }

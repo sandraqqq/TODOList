@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: quiet-plan
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm run setup && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB
+        fromDatabase:
+          name: quiet-plan-db
+          property: connectionString
+
+databases:
+  - name: quiet-plan-db
+    plan: free
+    region: frankfurt
+    databaseName: quiet_plan
+    user: quiet_plan
+    ipAllowList: []

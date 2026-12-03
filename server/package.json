@@ -1,0 +1,48 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node -r ./src/config/env.js src/server.js",
+    "test": "node --test test/*.test.js",
+    "test:integration": "node --test test/integration/*.test.js",
+    "dev": "cross-env NODE_ENV=development node -r ./src/config/env.js src/server.js",
+    "prod": "cross-env NODE_ENV=production node -r ./src/config/env.js src/server.js",
+    "dev:nodemon": "cross-env NODE_ENV=development nodemon -r ./src/config/env.js src/server.js",
+    "db:create": "sequelize-cli db:create",
+    "db:migrate": "sequelize-cli db:migrate",
+    "db:seed": "sequelize-cli db:seed:all",
+    "db:setup": "npm run db:migrate && npm run db:seed"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "docx": "^9.6.1",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "fs-extra": "^11.3.6",
+    "json2csv": "^6.0.0-alpha.2",
+    "moment-timezone": "^0.6.0",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.2",
+    "node-cron": "^4.2.1",
+    "nodemon": "^3.1.9",
+    "pdfkit": "^0.18.0",
+    "pg": "^8.14.1",
+    "pg-hstore": "^2.3.4",
+    "react-window": "^2.2.7",
+    "recharts": "^3.9.1",
+    "sequelize": "^6.37.7",
+    "sequelize-cli": "^6.6.2",
+    "sharp": "^0.34.5",
+    "ws": "^8.20.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
+  }
+}

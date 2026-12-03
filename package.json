@@ -1,0 +1,13 @@
+{
+  "name": "quiet-plan",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "setup": "npm ci --prefix client --include=dev && npm ci --prefix server --include=dev",
+    "build": "npm run build --prefix client -- --configLoader runner",
+    "start": "npm run db:setup --prefix server && npm start --prefix server",
+    "test": "npm test --prefix server",
+    "test:integration": "npm run test:integration --prefix server"
+  }
+}

@@ -1,0 +1,64 @@
+.workspace { padding: 60px 0 90px; }
+.pageHeader { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px; }
+.pageHeader h1 { margin: 0; font-family: Lora, Georgia, serif; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.15; font-weight: 400; letter-spacing: -.055em; }
+.headerActions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.primaryButton, .secondaryButton { min-height: 44px; padding: 11px 20px; border: 1px solid transparent; border-radius: 30px; color: var(--button-text); font-size: .875rem; }
+.primaryButton { background: var(--bloom); }
+.primaryButton:hover { background: var(--bloom-hover); }
+.secondaryButton { background: var(--lemon); }
+.secondaryButton:hover { border-color: var(--text); }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 42px; }
+.navigation { display: flex; gap: 28px; }
+.navigation button { position: relative; border: 0; background: transparent; padding: 8px 0; color: var(--muted); font-size: .9375rem; }
+.navigation button[aria-current="page"] { color: var(--text); }
+.navigation button[aria-current="page"]::after { content: ''; position: absolute; bottom: -19px; left: 0; right: 0; height: 3px; background: var(--bloom); }
+.navigation button:hover { color: var(--text); }
+.search { background: transparent; color: var(--text); border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 9px 0; width: 190px; min-width: 0; font-size: .875rem; }
+.search::placeholder { color: var(--muted); }
+.taskPanel, .notesSection { background: transparent; }
+.taskPanel > h2, .notesSection > h2 { font-size: 1.25rem; font-weight: 500; letter-spacing: -.025em; margin: 0 0 24px; }
+.addForm { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 32px; }
+.addForm:focus-within { border-color: var(--accent); }
+.addForm input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); padding: 10px 0; outline: 0; }
+.addForm input:focus-visible { outline: 0; }
+.addForm input::placeholder { color: var(--muted); }
+.addForm button { background: transparent; border: 0; color: var(--accent); padding: 10px 0 10px 12px; font-size: .875rem; }
+.addForm button:hover { text-decoration: underline; }
+.notesSection { margin-top: 58px; }
+.notesSection:first-child { margin-top: 0; }
+.notesGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.noteCard { min-width: 0; padding: 18px 22px 0; border-radius: 12px; display: flex; flex-direction: column; background: var(--lavender); }
+.lavender { background: var(--lavender); }
+.peach { background: var(--peach); }
+.mint { background: var(--mint); }
+.blue { background: var(--blue); }
+.rose { background: var(--rose); }
+.noteMeta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .8125rem; margin-bottom: 16px; }
+.deleteButton { background: transparent; color: var(--muted); border: 0; padding: 6px 0 6px 6px; font-size: .8125rem; }
+.deleteButton:hover { color: var(--danger); text-decoration: underline; }
+.noteBody { flex: 1; display: block; width: 100%; padding: 0 0 24px; text-align: left; background: transparent; color: var(--text); border: 0; }
+.noteBody h3 { font-weight: 600; font-size: 1.125rem; line-height: 1.5; margin: 0 0 12px; overflow-wrap: anywhere; }
+.noteBody:hover h3 { text-decoration: underline; text-decoration-color: var(--bloom); text-underline-offset: 5px; }
+.noteBody p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.noteBody p.handwrittenNote { font-size: 1.35rem; line-height: 1.5; }
+.drawingPreview { display: block; width: 100%; max-height: 160px; margin-top: 18px; }
+.empty { padding: 24px 0; color: var(--muted); font-size: .9375rem; line-height: 1.7; }
+.error { border-left: 3px solid var(--danger); padding: 0 0 0 16px; color: var(--danger); margin-bottom: 24px; font-size: .875rem; }
+.error p { line-height: 1.6; margin: 0 0 8px; }
+.error button { color: inherit; background: transparent; border: 0; text-decoration: underline; padding: 7px 0; }
+.loading { padding: 40px 0; color: var(--muted); }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--surface); padding: 13px 22px; border-radius: 25px; font-size: .875rem; z-index: 20; max-width: calc(100vw - 32px); text-align: center; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 900px) { .notesGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pageHeader { align-items: flex-start; flex-direction: column; gap: 28px; } }
+@media (max-width: 600px) {
+  .workspace { padding: 36px 0 56px; }
+  .pageHeader { margin-bottom: 32px; }
+  .headerActions { gap: 8px; }
+  .primaryButton, .secondaryButton { padding: 11px 16px; }
+  .toolbar { flex-direction: column; align-items: stretch; gap: 24px; margin-bottom: 32px; padding-bottom: 0; border: 0; }
+  .navigation { gap: 24px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  .navigation button[aria-current="page"]::after { bottom: -13px; }
+  .search { width: 100%; }
+  .notesGrid { grid-template-columns: 1fr; gap: 22px; }
+  .notesSection { margin-top: 40px; }
+}

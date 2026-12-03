@@ -1,0 +1,23 @@
+module.exports = {
+  origin: [
+    'http://localhost:5000',
+    'http://localhost:5173',
+    'http://localhost:8080',
+    'http://localhost',
+    'https://webprojekt.rutekgroup.com',
+    'https://rutekcrm.ru',
+    'https://next.rutekgroup.com',
+    'http://155.212.158.250:8080',
+    'http://155.212.158.250',
+    'http://192.168.0.20:5000',
+    'http://192.168.0.20:5173',
+    'http://192.168.0.20:8080',
+    'http://192.168.0.20',
+    'http://192.168.2.110:5173',
+    'http://192.168.2.110:5000',
+    'http://192.168.2.110:8080',
+    'http://192.168.2.110',
+  ],
+  optionsSuccessStatus: 200,
+  credentials: true,
+};
